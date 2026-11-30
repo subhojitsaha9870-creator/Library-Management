@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- TEMPORARY smoke-test page: sets a fake session, then jumps to a real page. -->
+<html><head><meta charset="utf-8"><title>smoke</title></head>
+<body>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var role = params.get('role') || 'admin';
+  var pw = { student: 'student123', faculty: 'faculty123', admin: 'admin123' }[role];
+  var person = {
+    student:  { M_ID: 1,  Code: 'STU001', Name: 'Aarav Sharma',   Type: 'student' },
+    faculty:  { M_ID: 13, Code: 'FAC001', Name: 'Dr. Sunil Mehta', Type: 'faculty' },
+    admin:    { M_ID: 17, Code: 'ADM001', Name: 'Ramesh Gupta',    Type: 'admin' }
+  }[role];
+
+  sessionStorage.setItem('lms_session', JSON.stringify({
+    M_ID: person.M_ID, Code: person.Code, Name: person.Name,
+    Type: person.Type, Email: person.Email, LoginAt: new Date().toISOString()
+  }));
+
+  /* also make sure the database is seeded */
+  try {
+    if (!localStorage.getItem('lms_db_v1')) {
+      document.write('<p>seeding…</p>');
+    }
+  } catch (e) {}
+
+  location.replace(params.get('page') || 'dashboard.html');
+})();
+</script>
+</body></html>

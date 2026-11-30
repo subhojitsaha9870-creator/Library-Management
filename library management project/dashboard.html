@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Library Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Loading splash shown until the page script is ready -->
+    <div class="page-loader">
+        <div class="pl-inner">
+            <div class="pl-mark"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <div class="text-muted-2" style="font-size:.85rem">Loading your library…</div>
+        </div>
+    </div>
+
+    <div class="app-shell">
+
+        <!-- Sidebar + topbar are drawn by js/layout.js -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <div class="main-wrapper">
+
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content">
+
+                <!-- Breadcrumb + page title -->
+                <nav class="breadcrumb-bar" aria-label="breadcrumb">
+                    <a href="dashboard.html">Home</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Dashboard</span>
+                </nav>
+
+                <div class="page-head">
+                    <div>
+                        <h2 id="greeting">Welcome back</h2>
+                        <p id="todayText">Here is what is happening in your library today.</p>
+                    </div>
+                    <div class="page-actions">
+                        <a href="view-books.html" class="btn btn-light"><i class="bi bi-search"></i> Search Books</a>
+                        <a href="issue-book.html" class="btn btn-gold" id="btnIssue"><i class="bi bi-journal-plus"></i> Issue Book</a>
+                    </div>
+                </div>
+
+                <!-- ============ ROW 1 : STAT CARDS ============ -->
+                <div class="row g-3 g-lg-4 mb-4 stagger" id="statCards">
+
+                    <div class="col-6 col-xl">
+                        <div class="card stat-card h-100">
+                            <div class="card-body">
+                                <div class="stat-top">
+                                    <div>
+                                        <p class="stat-label">Total Books</p>
+                                        <h3 class="stat-value" data-count="0" id="sTotalBooks">0</h3>
+                                    </div>
+                                    <div class="stat-icon bg-navy"><i class="bi bi-journals"></i></div>
+                                </div>
+                                <div class="stat-trend">
+                                    <span class="trend-flat"><i class="bi bi-collection"></i> <span id="sCopies">0</span> copies</span>
+                                </div>
+                                <div class="stat-bar bar-navy"><span data-pct="100"></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl">
+                        <div class="card stat-card h-100">
+                            <div class="card-body">
+                                <div class="stat-top">
+                                    <div>
+                                        <p class="stat-label">Available</p>
+                                        <h3 class="stat-value" data-count="0" id="sAvailable">0</h3>
+                                    </div>
+                                    <div class="stat-icon bg-green"><i class="bi bi-check2-circle"></i></div>
+                                </div>
+                                <div class="stat-trend">
+                                    <span class="trend-up"><i class="bi bi-arrow-up-right"></i> <span id="sAvailPct">0</span>% on shelf</span>
+                                </div>
+                                <div class="stat-bar bar-green"><span id="barAvailable" data-pct="0"></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl">
+                        <div class="card stat-card h-100">
+                            <div class="card-body">
+                                <div class="stat-top">
+                                    <div>
+                                        <p class="stat-label">Issued Books</p>
+                                        <h3 class="stat-value" data-count="0" id="sIssued">0</h3>
+                                    </div>
+                                    <div class="stat-icon bg-amber"><i class="bi bi-journal-arrow-up"></i></div>
+                                </div>
+                                <div class="stat-trend">
+                                    <span class="trend-down"><i class="bi bi-hourglass-split"></i> <span id="sOverdue">0</span> overdue</span>
+                                </div>
+                                <div class="stat-bar bar-red"><span id="barIssued" data-pct="0"></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-xl">
+                        <div class="card stat-card h-100">
+                            <div class="card-body">
+                                <div class="stat-top">
+                                    <div>
+                                        <p class="stat-label">Students</p>
+                                        <h3 class="stat-value" data-count="0" id="sStudents">0</h3>
+                                    </div>
+                                    <div class="stat-icon bg-purple"><i class="bi bi-mortarboard"></i></div>
+                                </div>
+                                <div class="stat-trend">
+                                    <span class="trend-flat"><i class="bi bi-people"></i> Limit <span id="sStuLimit">3</span> books</span>
+                                </div>
+                                <div class="stat-bar"><span id="barStudents" data-pct="0"></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-xl">
+                        <div class="card stat-card h-100">
+                            <div class="card-body">
+                                <div class="stat-top">
+                                    <div>
+                                        <p class="stat-label">Faculty</p>
+                                        <h3 class="stat-value" data-count="0" id="sFaculty">0</h3>
+                                    </div>
+                                    <div class="stat-icon bg-gold"><i class="bi bi-person-badge"></i></div>
+                                </div>
+                                <div class="stat-trend">
+                                    <span class="trend-flat"><i class="bi bi-people"></i> Limit <span id="sFacLimit">6</span> books</span>
+                                </div>
+                                <div class="stat-bar"><span id="barFaculty" data-pct="0"></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ============ ROW 2 : CHART + SUMMARY + ACTIONS ============ -->
+                <div class="row g-3 g-lg-4 mb-4">
+
+                    <!-- Availability doughnut -->
+                    <div class="col-lg-4 anim-up">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Shelf Status</h3>
+                                    <p class="sub">Available vs issued copies</p>
+                                </div>
+                                <span class="badge badge-soft-info">Live</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-box chart-h-300">
+                                    <canvas id="availabilityChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Collection summary -->
+                    <div class="col-lg-4 anim-up anim-up-1">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Collection Summary</h3>
+                                    <p class="sub">Value and usage of the library</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-center mb-3">
+                                    <div class="ring" id="usageRing">
+                                        <div>
+                                            <span class="ring-value" id="ringValue">0%</span>
+                                            <span class="ring-label">Issued</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="summary-box">
+                                    <div class="line"><span>Total collection value</span><span id="sumValue">₹0</span></div>
+                                    <div class="line"><span>Books issued (all time)</span><span id="sumIssuedAll">0</span></div>
+                                    <div class="line"><span>Books returned</span><span id="sumReturned">0</span></div>
+                                    <div class="line total"><span>Pending fines</span><span id="sumFines">₹0</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick actions -->
+                    <div class="col-lg-4 anim-up anim-up-2">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Quick Actions</h3>
+                                    <p class="sub">Common tasks, one click away</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="quick-grid mb-3" id="quickActions"></div>
+
+                                <h4 class="form-section-title mt-4"><i class="bi bi-exclamation-triangle"></i> Needs attention</h4>
+                                <div id="overdueList" class="d-flex flex-column gap-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ============ ROW 3 : RECENT ISSUES + TOP BOOKS ============ -->
+                <div class="row g-3 g-lg-4">
+
+                    <div class="col-lg-8 anim-up">
+                        <div class="card table-card h-100">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Recent Book Issues</h3>
+                                    <p class="sub">The last transactions at the circulation desk</p>
+                                </div>
+                                <a href="issue-history.html" class="btn btn-light btn-sm">View all <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Issue ID</th>
+                                            <th>Book</th>
+                                            <th>Member</th>
+                                            <th>Issued On</th>
+                                            <th>Due</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentIssuesBody"></tbody>                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 anim-up anim-up-1">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Most Borrowed</h3>
+                                    <p class="sub">Top 5 titles of all time</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <ul class="rank-list" id="topBooksList"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

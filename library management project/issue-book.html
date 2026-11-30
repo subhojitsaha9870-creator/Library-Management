@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Book | Library Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="page-loader">
+        <div class="pl-inner">
+            <div class="pl-mark"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <div class="text-muted-2" style="font-size:.85rem">Opening the circulation desk…</div>
+        </div>
+    </div>
+
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <div class="main-wrapper">
+
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content">
+
+                <nav class="breadcrumb-bar" aria-label="breadcrumb">
+                    <a href="dashboard.html">Home</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Issue Book</span>
+                </nav>
+
+                <div class="page-head">
+                    <div>
+                        <h2>Issue a Book</h2>
+                        <p>Insert a new row into the <strong>BOOK_ISSUE</strong> table. Three simple steps.</p>
+                    </div>
+                    <div class="page-actions">
+                        <a href="return-book.html" class="btn btn-light"><i class="bi bi-arrow-return-left"></i> Return Desk</a>
+                        <a href="issue-history.html" class="btn btn-light"><i class="bi bi-clock-history"></i> History</a>
+                    </div>
+                </div>
+
+                <!-- ================= STEP BAR ================= -->
+                <div class="card mb-4 anim-up">
+                    <div class="card-body">
+                        <div class="stepper mb-0" id="stepper">
+                            <div class="step current" data-step="1">
+                                <span class="step-num">1</span><span class="step-text">Select Member</span><span class="step-line"></span>
+                            </div>
+                            <div class="step" data-step="2">
+                                <span class="step-num">2</span><span class="step-text">Select Book</span><span class="step-line"></span>
+                            </div>
+                            <div class="step" data-step="3">
+                                <span class="step-num">3</span><span class="step-text">Confirm Issue</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 g-lg-4">
+
+                    <!-- ============ LEFT : THE TWO PICKERS ============ -->
+                    <div class="col-lg-8">
+
+                        <!-- ---------- STEP 1 : MEMBER ---------- -->
+                        <div class="card mb-4 anim-up" id="panelMember">
+                            <div class="card-header">
+                                <div class="modal-head-row">
+                                    <span class="modal-icon bg-navy" style="width:42px;height:42px;flex-basis:42px;font-size:1.15rem">
+                                        <i class="bi bi-person"></i>
+                                    </span>
+                                    <div>
+                                        <h3>Step 1 — Choose the member</h3>
+                                        <p class="sub">Search the MEMBERSHIP table by name or code</p>
+                                    </div>
+                                </div>
+                                <span class="badge badge-soft-info" id="memberCount">0 members</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-8">
+                                        <div class="position-relative">
+                                            <i class="bi bi-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)"></i>
+                                            <input type="search" class="form-control" id="memberSearch"
+                                                   placeholder="Search by name, code or phone…" style="padding-left:42px">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="memberType">
+                                            <option value="">All member types</option>
+                                            <option value="student">Students only</option>
+                                            <option value="faculty">Faculty only</option>
+                                            <option value="admin">Admins only</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="picker-list" id="memberList"></div>
+
+                                <div class="alert-strip alert-info mt-3" id="memberHint">
+                                    <i class="bi bi-info-circle-fill"></i>
+                                    <span id="memberHintText">Pick a member to continue.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ---------- STEP 2 : BOOK ---------- -->
+                        <div class="card mb-4 anim-up anim-up-1" id="panelBook">
+                            <div class="card-header">
+                                <div class="modal-head-row">
+                                    <span class="modal-icon bg-gold" style="width:42px;height:42px;flex-basis:42px;font-size:1.15rem">
+                                        <i class="bi bi-journal-plus"></i>
+                                    </span>
+                                    <div>
+                                        <h3>Step 2 — Choose the book</h3>
+                                        <p class="sub">Only copies that are currently on the shelf are listed</p>
+                                    </div>
+                                </div>
+                                <span class="badge badge-soft-success" id="bookCount">0 available</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-8">
+                                        <div class="position-relative">
+                                            <i class="bi bi-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)"></i>
+                                            <input type="search" class="form-control" id="bookSearch"
+                                                   placeholder="Search by title, author or serial…" style="padding-left:42px">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="bookCategory"><option value="">All categories</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="picker-list" id="bookList"></div>
+
+                                <div class="alert-strip alert-info mt-3" id="bookHint">
+                                    <i class="bi bi-info-circle-fill"></i>
+                                    <span id="bookHintText">Pick an available copy to continue.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ---------- STEP 3 : CONFIRM ---------- -->
+                        <div class="card anim-up anim-up-2 d-none" id="panelConfirm">
+                            <div class="card-header">
+                                <div class="modal-head-row">
+                                    <span class="modal-icon bg-green" style="width:42px;height:42px;flex-basis:42px;font-size:1.15rem">
+                                        <i class="bi bi-check2-circle"></i>
+                                    </span>
+                                    <div>
+                                        <h3>Step 3 — Confirm the issue</h3>
+                                        <p class="sub">Check the details, then click "Confirm Issue"</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <h4 class="form-section-title"><i class="bi bi-person"></i> Member</h4>
+                                        <div class="summary-box" id="confirmMember"></div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h4 class="form-section-title"><i class="bi bi-journal"></i> Book</h4>
+                                        <div class="summary-box" id="confirmBook"></div>
+                                    </div>
+                                </div>
+
+                                <div class="alert-strip alert-warn mt-3">
+                                    <i class="bi bi-clock-history"></i>
+                                    <span id="confirmDue"></span>
+                                </div>
+
+                                <div class="d-flex justify-content-end gap-2 mt-4">
+                                    <button class="btn btn-light" id="btnCancelIssue"><i class="bi bi-x-lg"></i> Cancel</button>
+                                    <button class="btn btn-success" id="btnConfirmIssue">
+                                        <i class="bi bi-check-lg"></i> Confirm Issue
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ============ RIGHT : LIVE TICKET ============ -->
+                    <div class="col-lg-4 anim-up anim-up-1">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Issue Slip Preview</h3>
+                                    <p class="sub">Printed copy of the transaction</p>
+                                </div>
+                                <i class="bi bi-receipt text-muted-2"></i>
+                            </div>
+                            <div class="card-body">
+                                <div id="slipPreview">
+                                    <div class="text-center py-4">
+                                        <i class="bi bi-ticket-perforated fs-1 text-muted-2"></i>
+                                        <p class="text-muted-2 mt-2 mb-0" style="font-size:.84rem">
+                                            The slip fills in as you make your selections.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-center gap-2">
+                                <button class="btn btn-light btn-sm" id="btnPrintSlip" disabled><i class="bi bi-printer"></i> Print</button>
+                                <button class="btn btn-light btn-sm" id="btnNewIssue"><i class="bi bi-plus-circle"></i> New issue</button>
+                            </div>
+                        </div>
+
+                        <!-- Live desk counters -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Desk Summary</h3>
+                                    <p class="sub">Right now, on the floor</p>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <ul class="feature-list" id="deskSummary"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/issue-book.js"></script>
+</body>
+</html>

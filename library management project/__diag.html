@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- TEMPORARY diagnostic: loads a page in an iframe and prints its widths. -->
+<html><head><meta charset="utf-8"><title>diag</title>
+<style>
+body{font:15px/1.55 monospace;background:#fff;color:#111;padding:14px}
+pre{font:15px/1.55 monospace;white-space:pre-wrap;margin:0}
+</style></head>
+<body>
+<pre id="out">running...</pre>
+<script>
+var q = new URLSearchParams(location.search);
+var page = q.get('page') || 'books.html';
+var role = q.get('role') || 'admin';
+var f = document.createElement('iframe');
+var fw = q.get('w') || '1500';
+var fh = q.get('h') || '1200';
+f.style.cssText = 'width:' + fw + 'px;height:' + fh + 'px;border:0;position:absolute;left:-9999px;top:0';
+f.src = '__smoke.html?role=' + role + '&page=' + encodeURIComponent(page);
+document.body.appendChild(f);
+
+var reported = false;
+f.onload = function () {
+  setTimeout(report, 3000);
+};
+
+function report() {
+  if (reported) return;
+  reported = true;
+
+  var d, w;
+  try { d = f.contentDocument; w = f.contentWindow; } catch (e) {
+    document.getElementById('out').textContent = 'CANNOT ACCESS FRAME: ' + e.message;
+    return;
+  }
+  if (!d || !d.querySelector('.main-wrapper')) {
+    document.getElementById('out').textContent = 'FRAME NOT READY (no .main-wrapper)';
+    return;
+  }
+
+  var g = function (sel) { return d.querySelector(sel); };
+  var box = function (el) {
+    if (!el) return 'none';
+    var r = el.getBoundingClientRect();
+    return Math.round(r.width) + ' wide, right edge ' + Math.round(r.right);
+  };
+  var cs = function (el) {
+    if (!el) return 'none';
+    var c = w.getComputedStyle(el);
+    return 'display=' + c.display + ' | position=' + c.position + ' | width=' + c.width +
+      ' | max-width=' + c.maxWidth + ' | min-width=' + c.minWidth + ' | flex=' + c.flex +
+      ' | flex-basis=' + c.flexBasis + ' | grow=' + c.flexGrow + ' | shrink=' + c.flexShrink +
+      ' | margin-left=' + c.marginLeft + ' | box-sizing=' + c.boxSizing;
+  };
+
+  var widest = { right: 0, el: '' };
+  Array.prototype.forEach.call(d.querySelectorAll('.content *'), function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.right > widest.right) {
+      widest.right = Math.round(r.right);
+      widest.el = el.tagName + ' .' + String(el.className).slice(0, 46);
+    }
+  });
+
+  var lines = [];
+  lines.push('page: ' + page);
+  lines.push('iframe innerWidth: ' + w.innerWidth);
+  lines.push('documentElement.scrollWidth: ' + d.documentElement.scrollWidth);
+  lines.push('body clientWidth: ' + d.body.clientWidth);
+  lines.push('OVERFLOWING ELEMENTS (right edge past the viewport):');
+  var count = 0;
+  Array.prototype.forEach.call(d.querySelectorAll('body *'), function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.width > 0 && r.right > w.innerWidth + 1) {
+      count++;
+      if (count <= 14) {
+        lines.push('  ' + el.tagName + ' .' + String(el.className).slice(0, 46) +
+          '   w=' + Math.round(r.width) + ' right=' + Math.round(r.right));
+      }
+    }
+  });
+  lines.push('  total overflowing: ' + count);
+  lines.push('');
+  lines.push('KEY WIDTHS:');
+  lines.push('  .main-wrapper offsetWidth : ' + (g('.main-wrapper') ? g('.main-wrapper').offsetWidth : '-'));
+  lines.push('  .content    offsetWidth : ' + (g('.content') ? g('.content').offsetWidth : '-'));
+  lines.push('  .topbar     offsetWidth : ' + (g('.topbar') ? g('.topbar').offsetWidth : '-'));
+  lines.push('  .sidebar    offsetWidth : ' + (g('.sidebar') ? g('.sidebar').offsetWidth : '-'));
+  lines.push('  .page-head  offsetWidth : ' + (g('.page-head') ? g('.page-head').offsetWidth : '-'));
+  lines.push('  .page-actions offsetW  : ' + (g('.page-head .page-actions') ? g('.page-head .page-actions').offsetWidth : '-'));
+  lines.push('  first stat card offsetW : ' + (d.querySelector('#statCards .col') ? d.querySelector('#statCards .col').offsetWidth : '-'));
+  lines.push('  first canvas  offsetW   : ' + (d.querySelector('canvas') ? d.querySelector('canvas').offsetWidth : 'no canvas'));
+
+  document.getElementById('out').textContent = lines.join('\n');
+}
+</script>
+</body></html>

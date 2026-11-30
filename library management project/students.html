@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management | Library Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-member-type="student">
+
+    <div class="page-loader">
+        <div class="pl-inner">
+            <div class="pl-mark"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <div class="text-muted-2" style="font-size:.85rem">Loading students…</div>
+        </div>
+    </div>
+
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <div class="main-wrapper">
+
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content">
+
+                <nav class="breadcrumb-bar" aria-label="breadcrumb">
+                    <a href="dashboard.html">Home</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <a href="membership.html">Members</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Students</span>
+                </nav>
+
+                <div class="page-head">
+                    <div>
+                        <h2>Student Management</h2>
+                        <p>
+                            Records from the <strong>STUDENT</strong> table. M_ID is both the primary key
+                            and the foreign key to MEMBERSHIP.
+                        </p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-light" id="btnExport"><i class="bi bi-download"></i> Export CSV</button>
+                        <a href="membership.html" class="btn btn-light"><i class="bi bi-people"></i> All Memberships</a>
+                        <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#personModal" id="btnAdd">
+                            <i class="bi bi-person-plus"></i> Add Student
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mini-stats mb-4" id="personStats"></div>
+
+                <div class="filter-bar anim-up">
+                    <div class="field" style="flex:1 1 280px">
+                        <label for="fBooks">Filter by borrowing</label>
+                        <select class="form-select" id="fBooks">
+                            <option value="">Everyone</option>
+                            <option value="holding">Currently holding books</option>
+                            <option value="free">Holding nothing (can issue)</option>
+                            <option value="overdue">Has an overdue book</option>
+                            <option value="full">At the borrowing limit</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fDept">Code prefix</label>
+                        <select class="form-select" id="fDept">
+                            <option value="">All codes</option>
+                            <option value="STU">STU — student cards</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-light" id="btnReset"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+                    </div>
+                </div>
+
+                <div id="personTable"></div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= ADD / EDIT MODAL ================= -->
+    <div class="modal fade" id="personModal" tabindex="-1" aria-hidden="true" aria-labelledby="personModalTitle">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="personForm" novalidate>
+                    <div class="modal-header">
+                        <div class="modal-head-row">
+                            <span class="modal-icon bg-navy"><i class="bi bi-mortarboard"></i></span>
+                            <div>
+                                <h5 class="modal-title" id="personModalTitle">Add student</h5>
+                                <p class="modal-sub" id="personModalSub">STUDENT table</p>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="form-grid">
+                            <div>
+                                <label class="form-label" for="M_ID">M_ID <span class="req">*</span></label>
+                                <input type="number" class="form-control" id="M_ID" name="M_ID" min="1">
+                                <div class="invalid-feedback"></div>
+                                <div class="form-text">Primary + foreign key.</div>
+                            </div>
+                            <div>
+                                <label class="form-label" for="Code">Member code <span class="req">*</span></label>
+                                <input type="text" class="form-control" id="Code" name="Code" placeholder="STU013" maxlength="12">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="span-2">
+                                <label class="form-label" for="Name">Full name <span class="req">*</span></label>
+                                <input type="text" class="form-control" id="Name" name="Name" placeholder="Aarav Sharma" maxlength="80">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div>
+                                <label class="form-label" for="Ph_No">Phone number <span class="req">*</span></label>
+                                <input type="tel" class="form-control" id="Ph_No" name="Ph_No" placeholder="9812345013" maxlength="10">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div>
+                                <label class="form-label" for="Email">Email address <span class="req">*</span></label>
+                                <input type="email" class="form-control" id="Email" name="Email" placeholder="name@college.edu">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="makeMembership" checked>
+                            <label class="form-check-label" for="makeMembership" style="font-size:.86rem">
+                                Also create the matching <strong>MEMBERSHIP</strong> row (required by the schema)
+                            </label>
+                        </div>
+                        <p class="form-text mb-0" id="membershipHint"></p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="btnSave">
+                            <i class="bi bi-check-lg"></i> Save Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PROFILE MODAL ================= -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-hidden="true" aria-labelledby="profileModalTitle">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-head-row">
+                        <span class="avatar avatar-lg" id="pAvatar">–</span>
+                        <div>
+                            <h5 class="modal-title" id="profileModalTitle">Profile</h5>
+                            <p class="modal-sub" id="profileModalSub"></p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="profileBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <a class="btn btn-light" id="pEdit" href="#"><i class="bi bi-pencil"></i> Edit</a>
+                    <a class="btn btn-gold" id="pIssue" href="issue-book.html"><i class="bi bi-journal-plus"></i> Issue</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/table.js"></script>
+    <script src="js/members.js"></script>
+    <script src="js/students.js"></script>
+</body>
+</html>

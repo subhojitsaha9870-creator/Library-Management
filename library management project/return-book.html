@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Book | Library Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="page-loader">
+        <div class="pl-inner">
+            <div class="pl-mark"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <div class="text-muted-2" style="font-size:.85rem">Opening the return desk…</div>
+        </div>
+    </div>
+
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <div class="main-wrapper">
+
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content">
+
+                <nav class="breadcrumb-bar" aria-label="breadcrumb">
+                    <a href="dashboard.html">Home</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Return Book</span>
+                </nav>
+
+                <div class="page-head">
+                    <div>
+                        <h2>Return Desk</h2>
+                        <p>Every book that is still with a member, with the fine already worked out.</p>
+                    </div>
+                    <div class="page-actions">
+                        <a href="issue-book.html" class="btn btn-gold"><i class="bi bi-journal-plus"></i> Issue a Book</a>
+                        <button class="btn btn-light" id="btnPrint"><i class="bi bi-printer"></i> Print list</button>
+                    </div>
+                </div>
+
+                <!-- ======= Summary counters ======= -->
+                <div class="mini-stats mb-4" id="returnStats"></div>
+
+                <!-- ======= Alert for overdue books ======= -->
+                <div id="overdueBanner" class="alert-strip alert-danger mb-4 d-none">
+                    <i class="bi bi-exclamation-octagon-fill"></i>
+                    <span id="overdueBannerText"></span>
+                    <button class="btn btn-light btn-sm" id="btnShowOverdue">Show only these</button>
+                </div>
+
+                <!-- ======= Filters ======= -->
+                <div class="filter-bar anim-up">
+                    <div class="field">
+                        <label for="fType">Member type</label>
+                        <select class="form-select" id="fType">
+                            <option value="">Everyone</option>
+                            <option value="student">Students</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="admin">Admins</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fStatus">Status</label>
+                        <select class="form-select" id="fStatus">
+                            <option value="out">Still with member</option>
+                            <option value="overdue">Overdue only</option>
+                            <option value="ontime">On time only</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fDays">Overdue by at least (days)</label>
+                        <input type="number" class="form-control" id="fDays" min="0" max="90" value="0">
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-light" id="btnReset"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+                    </div>
+                </div>
+
+                <!-- ======= Table of books that are out ======= -->
+                <div id="returnTable"></div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= RETURN CONFIRM MODAL ================= -->
+    <div class="modal fade" id="returnModal" tabindex="-1" aria-hidden="true" aria-labelledby="returnModalTitle">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-head-row">
+                        <span class="modal-icon bg-green" id="returnIcon"><i class="bi bi-arrow-return-left"></i></span>
+                        <div>
+                            <h5 class="modal-title" id="returnModalTitle">Confirm return</h5>
+                            <p class="modal-sub" id="returnModalSub">This will set B_Return in the BOOK_ISSUE table</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="summary-box mb-3" id="returnSummary"></div>
+
+                    <div id="fineBlock"></div>
+
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="finePaid">
+                        <label class="form-check-label" for="finePaid" style="font-size:.86rem">
+                            Fine collected at the counter
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success" id="btnConfirmReturn">
+                        <i class="bi bi-check-lg"></i> Accept Return
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/table.js"></script>
+    <script src="js/return-book.js"></script>
+</body>
+</html>

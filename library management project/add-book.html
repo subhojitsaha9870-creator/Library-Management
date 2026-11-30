@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Book | Library Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="page-loader">
+        <div class="pl-inner">
+            <div class="pl-mark"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <div class="text-muted-2" style="font-size:.85rem">Loading the form…</div>
+        </div>
+    </div>
+
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <div class="main-wrapper">
+
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content">
+
+                <nav class="breadcrumb-bar" aria-label="breadcrumb">
+                    <a href="dashboard.html">Home</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <a href="books.html">Library</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Add Book</span>
+                </nav>
+
+                <div class="page-head">
+                    <div>
+                        <h2>Add New Book</h2>
+                        <p>Insert one new row into the <strong>BOOK</strong> table.</p>
+                    </div>
+                    <div class="page-actions">
+                        <a href="books.html" class="btn btn-light"><i class="bi bi-arrow-left"></i> Back to books</a>
+                    </div>
+                </div>
+
+                <form id="bookForm" novalidate>
+                    <div class="row g-3 g-lg-4">
+
+                        <!-- ================= FORM CARD ================= -->
+                        <div class="col-lg-8">
+                            <div class="card anim-up">
+                                <div class="card-header">
+                                    <div>
+                                        <h3>Book Information</h3>
+                                        <p class="sub">Fields marked with <span class="req text-red">*</span> must be filled.</p>
+                                    </div>
+                                    <span class="badge badge-soft-primary">BOOK table</span>
+                                </div>
+
+                                <div class="card-body">
+
+                                    <h4 class="form-section-title"><i class="bi bi-journal-plus"></i> New book</h4>
+
+                                    <div class="form-grid mb-4">
+                                        <div>
+                                            <label class="form-label" for="B_ID">Book ID <span class="req">*</span></label>
+                                            <input type="number" class="form-control" id="B_ID" name="B_ID" min="1">
+                                            <div class="invalid-feedback"></div>
+                                            <div class="form-text">Unique number for this copy.</div>
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="Sl_No">Serial Number <span class="req">*</span></label>
+                                            <input type="text" class="form-control" id="Sl_No" name="Sl_No"
+                                                   placeholder="e.g. ENG-0025" maxlength="20">
+                                            <div class="invalid-feedback"></div>
+                                            <div class="form-text">Asset number written on the book.</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-grid">
+                                        <div class="span-2">
+                                            <label class="form-label" for="B_Name">Book Title <span class="req">*</span></label>
+                                            <input type="text" class="form-control" id="B_Name" name="B_Name"
+                                                   placeholder="e.g. The Pragmatic Programmer" maxlength="120">
+                                            <div class="invalid-feedback"></div>
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="A_Name">Author <span class="req">*</span></label>
+                                            <input type="text" class="form-control" id="A_Name" name="A_Name"
+                                                   placeholder="e.g. Andrew Hunt" list="authorList" maxlength="80">
+                                            <div class="invalid-feedback"></div>
+                                            <!-- suggestions from books already in the library -->
+                                            <datalist id="authorList"></datalist>
+                                        </div>
+
+                                        <div>
+                                            <label class="form-label" for="Price">Price (₹) <span class="req">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">₹</span>
+                                                <input type="number" class="form-control" id="Price" name="Price"
+                                                       placeholder="450" min="1" max="99999" step="1">
+                                            </div>
+                                            <div class="invalid-feedback"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- extra options -->
+                                    <div class="divider"></div>
+
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="makeAvailable" checked>
+                                        <label class="form-check-label" for="makeAvailable" style="font-size:.86rem">
+                                            Add this copy as <strong>Available</strong> on the shelf
+                                        </label>
+                                    </div>
+                                    <p class="form-text mb-0">
+                                        Every new row in the BOOK table is a physical copy, so a new book always starts as available.
+                                    </p>
+
+                                </div>
+
+                                <div class="card-footer d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <button type="button" class="btn btn-light" id="btnFill">
+                                        <i class="bi bi-magic"></i> Fill sample data
+                                    </button>
+                                    <div class="d-flex gap-2">
+                                        <button type="reset" class="btn btn-light">Reset</button>
+                                        <a href="books.html" class="btn btn-light">Cancel</a>
+                                        <button type="submit" class="btn btn-gold" id="btnSave">
+                                            <i class="bi bi-check-lg"></i> Save Book
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ================= LIVE PREVIEW ================= -->
+                        <div class="col-lg-4 anim-up anim-up-1">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div>
+                                        <h3>Live Preview</h3>
+                                        <p class="sub">How the record will look</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-center mb-3">
+                                        <span class="book-card p-4 w-100" style="max-width:210px">
+                                            <span class="book-thumb tone-0" id="prevThumb"><i class="bi bi-book"></i></span>
+                                            <h5 id="prevName">Book title</h5>
+                                            <p class="author mb-0" id="prevAuthor">Author name</p>
+                                            <p class="price-tag mt-2 mb-0" id="prevPrice">₹0</p>
+                                            <div class="mt-2">
+                                                <span class="badge badge-soft-success"><span class="dot"></span> Available</span>
+                                            </div>
+                                            <div class="mt-2">
+                                                <code style="font-size:.72rem" id="prevSerial">SL-0000</code>
+                                            </div>
+                                        </span>
+                                    </div>
+
+                                    <h4 class="form-section-title mt-4"><i class="bi bi-lightbulb"></i> Good to know</h4>
+                                    <ul class="feature-list">
+                                        <li>
+                                            <span class="feat-icon"><i class="bi bi-1-circle"></i></span>
+                                            <span><strong>One row = one copy</strong>
+                                            <span>To add three copies of the same title, save this form three times.</span></span>
+                                        </li>
+                                        <li>
+                                            <span class="feat-icon"><i class="bi bi-2-circle"></i></span>
+                                            <span><strong>Serial format</strong>
+                                            <span>Category letters + hyphen + 4 digits, for example CSE-0025.</span></span>
+                                        </li>
+                                        <li>
+                                            <span class="feat-icon"><i class="bi bi-3-circle"></i></span>
+                                            <span><strong>Book ID cannot repeat</strong>
+                                            <span>The form checks the BOOK table before saving.</span></span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/add-book.js"></script>
+</body>
+</html>

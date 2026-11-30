@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management | Library Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="page-loader">
+        <div class="pl-inner">
+            <div class="pl-mark"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <div class="text-muted-2" style="font-size:.85rem">Loading books…</div>
+        </div>
+    </div>
+
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <div class="main-wrapper">
+
+            <header class="topbar" id="topbar"></header>
+
+            <main class="content">
+
+                <nav class="breadcrumb-bar" aria-label="breadcrumb">
+                    <a href="dashboard.html">Home</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <a href="books.html">Library</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Book Management</span>
+                </nav>
+
+                <div class="page-head">
+                    <div>
+                        <h2>Book Management</h2>
+                        <p>Add, search, edit and delete every copy in the library (BOOK table).</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-light" id="btnExport"><i class="bi bi-download"></i> Export CSV</button>
+                        <a href="view-books.html" class="btn btn-light"><i class="bi bi-grid"></i> Card View</a>
+                        <a href="add-book.html" class="btn btn-gold"><i class="bi bi-plus-lg"></i> Add New Book</a>
+                    </div>
+                </div>
+
+                <!-- ======= Small counters ======= -->
+                <div class="mini-stats mb-4" id="bookStats"></div>
+
+                <!-- ======= Filters (kept outside the table on purpose, so the
+                        search box inside the table also stays usable) ======= -->
+                <div class="filter-bar anim-up">
+                    <div class="field">
+                        <label for="fAuthor">Author</label>
+                        <select class="form-select" id="fAuthor"><option value="">All authors</option></select>
+                    </div>
+                    <div class="field">
+                        <label for="fStatus">Availability</label>
+                        <select class="form-select" id="fStatus">
+                            <option value="">All books</option>
+                            <option value="Available">Available only</option>
+                            <option value="Issued">Issued only</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fCategory">Category (from Sl_No)</label>
+                        <select class="form-select" id="fCategory"><option value="">All categories</option></select>
+                    </div>
+                    <div class="field">
+                        <label for="fPrice">Max price: <span id="fPriceText">₹2000</span></label>
+                        <input type="range" class="form-range" id="fPrice" min="200" max="1200" step="50" value="1200">
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-light" id="btnReset"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+                    </div>
+                </div>
+
+                <!-- ======= The table itself is built by js/table.js ======= -->
+                <div id="bookTable"></div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= VIEW BOOK MODAL ================= -->
+    <div class="modal fade" id="viewModal" tabindex="-1" aria-hidden="true" aria-labelledby="viewModalTitle">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-head-row">
+                        <span id="viewThumb"></span>
+                        <div>
+                            <h5 class="modal-title" id="viewModalTitle">Book details</h5>
+                            <p class="modal-sub" id="viewSub">Full record from the BOOK table</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="viewBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="viewIssueBtn"><i class="bi bi-journal-plus"></i> Issue this book</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/table.js"></script>
+    <script src="js/books.js"></script>
+</body>
+</html>
